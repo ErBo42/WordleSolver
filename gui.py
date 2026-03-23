@@ -66,7 +66,17 @@ def solve():
         case 3:
             solver.at_pos(letter5, 5)
 
-    recommended_word["text"] = solver.get_word_rec()
+    rec_word = solver.get_word_rec()
+    recommended_word["text"] = rec_word
+
+    if var6.get() == 1:
+        e1.insert(0, rec_word[0])
+        e2.insert(0, rec_word[1])
+        e3.insert(0, rec_word[2])
+        e4.insert(0, rec_word[3])
+        e5.insert(0, rec_word[4])
+
+
 
 master = Tk()
 master.geometry("500x500")
@@ -108,6 +118,13 @@ Radiobutton(master, text="B", variable=var5, value=1).place(x=190, y=120)
 Radiobutton(master, text="Y", variable=var5, value=2).place(x=190, y=140)
 Radiobutton(master, text="G", variable=var5, value=3).place(x=190, y=160)
 
+var6 = IntVar()
+Radiobutton(master, text="Self", variable=var6, value=0).place(x=30, y=190)
+Radiobutton(master, text="Auto", variable=var6, value=1).place(x=30, y=210)
+
+recommended_word = Label(master=master,font=("arial", 16), text="Recommended Word")
+recommended_word.place(x=200, y=200)
+
 btn_get_word = Button(
     master=master,
     text="Get Word",
@@ -115,7 +132,5 @@ btn_get_word = Button(
 )
 btn_get_word.place(x=110, y=200)
 
-recommended_word = Label(master=master,font=("arial", 16), text="Recommended Word")
-recommended_word.place(x=200, y=200)
 master.mainloop()
 
